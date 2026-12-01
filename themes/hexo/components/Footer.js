@@ -12,16 +12,28 @@ const Footer = ({ title }) => {
     parseInt(since) < currentYear ? since + '-' + currentYear : currentYear
 
   return (
-    <footer className='tianyi-footer relative z-10 flex-shrink-0 justify-center text-center m-auto w-full leading-6 text-sm px-6 pt-5 pb-7'>
+    <footer className='tianyi-footer relative z-10 flex-shrink-0 justify-center text-center m-auto w-full leading-6 text-sm px-6 pt-8 pb-7 mt-12'>
+      {/* 扒边探头 Q 版洛天依 */}
+      <div
+        className='pointer-events-none select-none absolute -top-14 left-1/2 -translate-x-1/2 z-20'
+        aria-hidden='true'>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src='/tianyi/chibi-peek.webp'
+          alt=''
+          className='tianyi-chibi-peek w-20 h-20 object-contain drop-shadow-[0_6px_14px_rgba(102,204,255,0.45)]'
+        />
+      </div>
+
       <TianyiStaffDivider className='w-full max-w-2xl mx-auto mb-3' />
-      <div className='inline-flex items-center justify-center gap-2 mb-2 px-3 py-1 rounded-full tianyi-footer-badge text-xs'>
+      <div className='inline-flex items-center justify-center gap-2 mb-2 px-3.5 py-1 rounded-full tianyi-footer-badge text-xs font-bold'>
         <TianyiCrestIcon className='w-4 h-4' />
         <span>华风夏韵 · 洛水天依 · #66CCFF</span>
       </div>
       <div>
         <i className='fas fa-copyright text-[#66CCFF]' /> {`${copyrightDate}`}
         <span>
-          <i className='mx-1 animate-pulse fas fa-heart text-[#66CCFF]' />
+          <i className='mx-1 animate-pulse fas fa-heart text-[#FF88BA]' />
           <a
             href={siteConfig('LINK')}
             className='underline font-bold hover:text-[#66CCFF] transition-colors'>

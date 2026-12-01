@@ -6,63 +6,50 @@ import CONFIG from '../config'
 const MenuGroupCard = props => {
   const { postCount, categoryOptions, tagOptions } = props
   const { locale } = useGlobal()
-  const archiveSlot = <div className='text-center'>{postCount}</div>
-  const categorySlot = (
-    <div className='text-center'>{categoryOptions?.length}</div>
-  )
-  const tagSlot = <div className='text-center'>{tagOptions?.length}</div>
 
   const links = [
     {
       name: locale.COMMON.ARTICLE,
       href: '/archive',
-      slot: archiveSlot,
+      count: postCount ?? 0,
+      tone: 'blue',
       show: siteConfig('HEXO_MENU_ARCHIVE', null, CONFIG)
     },
     {
       name: locale.COMMON.CATEGORY,
       href: '/category',
-      slot: categorySlot,
+      count: categoryOptions?.length ?? 0,
+      tone: 'pink',
       show: siteConfig('HEXO_MENU_CATEGORY', null, CONFIG)
     },
     {
       name: locale.COMMON.TAGS,
       href: '/tag',
-      slot: tagSlot,
+      count: tagOptions?.length ?? 0,
+      tone: 'jade',
       show: siteConfig('HEXO_MENU_TAG', null, CONFIG)
     }
   ]
 
-  for (let i = 0; i < links.length; i++) {
-    if (links[i].id !== i) {
-      links[i].id = i
-    }
-  }
-
   return (
     <nav
       id='nav'
-      className='leading-8 flex justify-center  dark:text-gray-200 w-full'>
+      className='grid grid-cols-3 gap-2 my-3 dark:text-gray-200 w-full'>
       {links.map(link => {
-        if (link.show) {
-          return (
-            <SmartLink
-              key={`${link.href}`}
-              title={link.href}
-              href={link.href}
-              target={link?.target}
-              className={
-                'py-1.5 my-1 px-2 duration-300 text-base justify-center items-center cursor-pointer'
-              }>
-              <div className='w-full items-center justify-center hover:scale-105 duration-200 transform dark:hover:text-indigo-400 hover:text-indigo-600'>
-                <div className='text-center'>{link.name}</div>
-                <div className='text-center font-semibold'>{link.slot}</div>
-              </div>
-            </SmartLink>
-          )
-        } else {
-          return null
-        }
+        if (!link.show) return null
+        return (
+          <SmartLink
+            key={`${link.href}`}
+            title={link.href}
+            href={link.href}
+            target={link?.target}
+            className={`tianyi-stat-tile tianyi-stat-${link.tone} py-2 px-1 rounded-xl duration-200 cursor-pointer flex flex-col items-center justify-center`}>
+            <div className='text-[11px] opacity-85'>{link.name}</div>
+            <div className='text-lg font-extrabold leading-tight mt-0.5'>
+              {link.count}
+            </div>
+          </SmartLink>
+        )
       })}
     </nav>
   )

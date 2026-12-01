@@ -1,28 +1,32 @@
 import SmartLink from '@/components/SmartLink'
 
 /**
- * 首页导航大按钮组件
- * @param {*} props
- * @returns
+ * 首页二次元糖果胶囊导航大按钮
  */
-const NavButtonGroup = (props) => {
+const NavButtonGroup = props => {
   const { categoryOptions } = props
   if (!categoryOptions || categoryOptions.length === 0) {
     return <></>
   }
 
   return (
-    <nav id='home-nav-button' className={'w-full z-10 md:h-72 md:mt-6 xl:mt-32 px-5 py-2 mt-8 flex flex-wrap md:max-w-6xl space-y-2 md:space-y-0 md:flex justify-center max-h-80 overflow-auto'}>
-      {categoryOptions?.map(category => {
+    <nav
+      id='home-nav-button'
+      className={
+        'w-full z-10 md:mt-8 xl:mt-14 px-5 py-2 mt-6 flex flex-wrap md:max-w-4xl gap-3 md:gap-5 justify-center max-h-72 overflow-auto'
+      }>
+      {categoryOptions?.map((category, idx) => {
+        const icon = idx % 2 === 0 ? '♪' : '✦'
         return (
           <SmartLink
             key={`${category.name}`}
             title={`${category.name}`}
             href={`/category/${category.name}`}
             passHref
-            className='text-center text-white shadow-text w-full sm:w-4/5 md:mx-6 md:w-40 md:h-14 lg:h-20 h-14 justify-center items-center flex border-2 cursor-pointer rounded-lg glassmorphism hover:bg-white hover:text-black duration-200 hover:scale-105 transform'>
-               {category.name}
-            </SmartLink>
+            className='tianyi-candy-nav-btn text-center text-white font-bold tracking-wide px-7 h-12 md:h-14 min-w-[10.5rem] justify-center items-center inline-flex gap-2 cursor-pointer rounded-full duration-200'>
+            <span className='text-[#66CCFF] text-sm'>{icon}</span>
+            <span>{category.name}</span>
+          </SmartLink>
         )
       })}
     </nav>

@@ -8,17 +8,18 @@ const TIANYI_MODEL_URL =
   'https://cdn.jsdelivr.net/gh/luoyue712/Live2D@main/luotianyi01/model.json'
 
 const TIANYI_QUOTES = [
-  '华风夏韵，洛水天依~ 欢迎来到星火银河！',
+  '华风夏韵，洛水天依~ 欢迎来到星火银河！(≧▽≦)/',
   '应援色 #66CCFF 已就位，今天也要元气满满哦♪',
-  '星火虽微，聚成银河，陪你一起读完这篇文章吧✨',
-  '点一下天依可以换一句悄悄话~ 🎵',
-  '累了的话，左下角有音乐可以陪你歇一会儿哦♪',
-  '千年食谱颂……不对，先好好看博客啦！(๑•̀ㅂ•́)و✧'
+  '「蓝色的荧光 为我舞动起」——要不要一起听首歌？',
+  '戳我干嘛呀~ 再戳就把小笼包藏起来哦！(๑•̀ㅂ•́)و✧',
+  '「至少在这一刻，热爱不问为何」✨ 陪你读完这篇文章吧！',
+  '「歌声冲破夜幕响彻在新的天地」——《为了你唱下去》',
+  '切走标签页的话，天依可是会想你的哦 (つェ⊂)',
+  '累了的话，左下角有音乐可以陪你歇一会儿哦~ 🎵'
 ]
 
 /**
- * 洛天依 Live2D 右下角固定悬浮看板娘舞台
- * @returns
+ * 洛天依 Live2D 右下角固定悬浮二次元看板娘舞台
  */
 export default function Live2D() {
   const { theme, switchTheme } = useGlobal()
@@ -65,7 +66,7 @@ export default function Live2D() {
   useEffect(() => {
     timerRef.current = setTimeout(() => {
       setBubbleVisible(false)
-    }, 5000)
+    }, 5200)
     return () => {
       clearTimeout(timerRef.current)
     }
@@ -76,7 +77,7 @@ export default function Live2D() {
     clearTimeout(timerRef.current)
     timerRef.current = setTimeout(() => {
       setBubbleVisible(false)
-    }, 4500)
+    }, 4800)
   }
 
   function handleNextQuote() {
@@ -108,19 +109,22 @@ export default function Live2D() {
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-2'
             }`}>
-          <span className='tianyi-live2d-tag'>洛天依 ♪</span>
-          <span>{TIANYI_QUOTES[quoteIndex]}</span>
+          <div className='flex items-center gap-1.5 mb-1'>
+            <span className='tianyi-live2d-tag'>洛天依 ♪</span>
+            <span className='text-[10px] text-[#FF88BA] font-bold'>LIVE</span>
+          </div>
+          <div>{TIANYI_QUOTES[quoteIndex]}</div>
         </div>
         <canvas
           id='live2d'
           width='220'
           height='260'
           onClick={handleClick}
-          className='cursor-pointer drop-shadow-[0_10px_24px_rgba(102,204,255,0.34)] transition-transform duration-300 hover:scale-[1.03]'
+          className='cursor-pointer drop-shadow-[0_10px_24px_rgba(102,204,255,0.4)] transition-transform duration-300 hover:scale-[1.04]'
         />
         <div className='tianyi-live2d-bar flex items-center gap-2 px-3 py-1 rounded-full text-xs'>
           <span className='tianyi-live2d-dot' />
-          <span className='font-medium tracking-wide'>洛天依 · #66CCFF</span>
+          <span className='font-bold tracking-wide'>洛天依 · #66CCFF</span>
           <button
             type='button'
             onClick={handleNextQuote}
@@ -148,9 +152,14 @@ export default function Live2D() {
             showQuoteTemporarily()
           }}
           title='呼出洛天依看板娘'
-          className='tianyi-live2d-restore pointer-events-auto flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium cursor-pointer'>
-          <span>♪</span>
-          <span>洛天依</span>
+          className='tianyi-live2d-restore pointer-events-auto flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer'>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src='/tianyi/singing-avatar.webp'
+            alt='洛天依'
+            className='w-7 h-7 rounded-full border-2 border-white bg-[#E6F7FF]'
+          />
+          <span>呼出天依 ♪</span>
         </button>
       )}
     </div>
