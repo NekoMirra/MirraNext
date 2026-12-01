@@ -69,9 +69,9 @@ const Hero = props => {
       style={{ zIndex: 1 }}
       className='w-full h-screen relative bg-black'
     >
-      <div className='text-white absolute bottom-0 flex flex-col h-full items-center justify-center w-full z-10 px-4'>
+      <div className='text-white absolute inset-0 flex flex-col h-full items-center justify-center w-full z-10 px-4 pt-16 pb-16'>
         {/* 洛天依应援色微光徽标 */}
-        <div className='tianyi-hero-badge mb-4 inline-flex items-center gap-2 px-4 py-1 rounded-full text-xs tracking-widest font-medium'>
+        <div className='tianyi-hero-badge mb-3 inline-flex items-center gap-2 px-4 py-1 rounded-full text-xs tracking-widest font-medium'>
           <span className='tianyi-badge-dot' />
           <span>LUO TIANYI · #66CCFF</span>
         </div>
