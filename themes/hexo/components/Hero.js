@@ -45,7 +45,7 @@ const Hero = props => {
             })
           }
         })
-        .catch(() => {})
+        .catch(() => { })
     }
 
     window.addEventListener('resize', updateHeaderHeight)
@@ -69,13 +69,18 @@ const Hero = props => {
       style={{ zIndex: 1 }}
       className='w-full h-screen relative bg-black'
     >
-      <div className='text-white absolute bottom-0 flex flex-col h-full items-center justify-center w-full '>
+      <div className='text-white absolute bottom-0 flex flex-col h-full items-center justify-center w-full z-10 px-4'>
+        {/* 洛天依应援色微光徽标 */}
+        <div className='tianyi-hero-badge mb-4 inline-flex items-center gap-2 px-4 py-1 rounded-full text-xs tracking-widest font-medium'>
+          <span className='tianyi-badge-dot' />
+          <span>LUO TIANYI · #66CCFF</span>
+        </div>
         {/* 站点标题 */}
-        <div className='font-bold text-4xl md:text-5xl shadow-text'>
+        <div className='tianyi-hero-title font-bold text-4xl md:text-5xl shadow-text text-center'>
           {siteInfo?.title || siteConfig('TITLE')}
         </div>
         {/* 站点欢迎语 */}
-        <div className='mt-2 h-12 items-center text-center font-light shadow-text text-lg'>
+        <div className='tianyi-hero-subtitle mt-3 h-12 items-center text-center font-light shadow-text text-lg'>
           <span id='typed' />
         </div>
 
@@ -87,14 +92,37 @@ const Hero = props => {
         {/* 滚动按钮 */}
         <div
           onClick={scrollToWrapper}
-          className='z-10 cursor-pointer w-full text-center py-4 text-3xl absolute bottom-10 text-white [text-shadow:0_0_0.1em_black,0_0_0.2em_black]'
+          className='z-10 cursor-pointer w-full text-center py-4 text-3xl absolute bottom-14 text-white [text-shadow:0_0_12px_rgba(102,204,255,0.65)]'
         >
-          <div className='opacity-70 animate-bounce text-xs'>
+          <div className='opacity-85 animate-bounce text-xs tracking-wider'>
             {siteConfig('HEXO_SHOW_START_READING', null, CONFIG) &&
               locale.COMMON.START_READING}
           </div>
-          <i className='opacity-70 animate-bounce fas fa-angle-down' />
+          <i className='opacity-85 animate-bounce fas fa-angle-down text-[#66CCFF]' />
         </div>
+      </div>
+
+      {/* 洛水天依动态水波纹分隔层 */}
+      <div className='tianyi-waves-wrapper' aria-hidden='true'>
+        <svg
+          className='tianyi-waves'
+          xmlns='http://www.w3.org/2000/svg'
+          viewBox='0 24 150 28'
+          preserveAspectRatio='none'
+          shapeRendering='auto'>
+          <defs>
+            <path
+              id='tianyi-gentle-wave'
+              d='M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z'
+            />
+          </defs>
+          <g className='tianyi-parallax'>
+            <use href='#tianyi-gentle-wave' x='48' y='0' className='tianyi-wave-1' />
+            <use href='#tianyi-gentle-wave' x='48' y='3' className='tianyi-wave-2' />
+            <use href='#tianyi-gentle-wave' x='48' y='5' className='tianyi-wave-3' />
+            <use href='#tianyi-gentle-wave' x='48' y='7' className='tianyi-wave-4' />
+          </g>
+        </svg>
       </div>
 
       <LazyImage

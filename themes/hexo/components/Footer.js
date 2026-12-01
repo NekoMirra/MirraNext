@@ -11,14 +11,14 @@ const Footer = ({ title }) => {
     parseInt(since) < currentYear ? since + '-' + currentYear : currentYear
 
   return (
-    <footer className='relative z-10 dark:bg-black flex-shrink-0 bg-hexo-light-gray justify-center text-center m-auto w-full leading-6  text-gray-600 dark:text-gray-100 text-sm p-6'>
+    <footer className='tianyi-footer relative z-10 flex-shrink-0 justify-center text-center m-auto w-full leading-6 text-sm p-6'>
       {/* <DarkModeButton/> */}
-      <i className='fas fa-copyright' /> {`${copyrightDate}`}
+      <i className='fas fa-copyright text-[#66CCFF]' /> {`${copyrightDate}`}
       <span>
-        <i className='mx-1 animate-pulse fas fa-heart' />
+        <i className='mx-1 animate-pulse fas fa-heart text-[#66CCFF]' />
         <a
           href={siteConfig('LINK')}
-          className='underline font-bold  dark:text-gray-300 '>
+          className='underline font-bold hover:text-[#66CCFF] transition-colors'>
           {siteConfig('AUTHOR')}
         </a>
         .<br />
