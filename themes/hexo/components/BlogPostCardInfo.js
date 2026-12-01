@@ -5,6 +5,11 @@ import { siteConfig } from '@/lib/config'
 import { formatDateFmt } from '@/lib/utils/formatDate'
 import SmartLink from '@/components/SmartLink'
 import TagItemMini from './TagItemMini'
+import {
+  TianyiCloudIcon,
+  TianyiNoteIcon,
+  TianyiStarIcon
+} from './TianyiIcons'
 
 /**
  * 博客列表的文字内容
@@ -19,7 +24,7 @@ export const BlogPostCardInfo = ({
 }) => {
   return (
     <article
-      className={`flex flex-col justify-between lg:p-6 p-4 lg:px-8 px-6 ${showPageCover && !showPreview ? 'md:w-7/12 w-full md:max-h-60' : 'w-full'}`}>
+      className={`relative z-[1] flex flex-col justify-between lg:p-6 p-4 lg:px-8 px-6 ${showPageCover && !showPreview ? 'md:w-7/12 w-full md:max-h-60' : 'w-full'}`}>
       <div>
         <header>
           <h2>
@@ -27,11 +32,12 @@ export const BlogPostCardInfo = ({
             <SmartLink
               href={post?.href}
               passHref
-              className={`line-clamp-2 replace cursor-pointer text-2xl ${
-                showPreview ? 'text-center' : ''
-              } leading-tight font-bold text-gray-600 dark:text-gray-100 hover:text-indigo-700 dark:hover:text-indigo-400`}>
-              {siteConfig('POST_TITLE_ICON') && (
+              className={`line-clamp-2 replace cursor-pointer text-2xl ${showPreview ? 'text-center' : ''
+                } leading-tight font-bold text-gray-600 dark:text-gray-100 hover:text-indigo-700 dark:hover:text-indigo-400`}>
+              {siteConfig('POST_TITLE_ICON') && post.pageIcon ? (
                 <NotionIcon icon={post.pageIcon} />
+              ) : (
+                <TianyiStarIcon className='w-4 h-4 mr-1.5 inline-block align-middle' />
               )}
               <span className='menu-link '>{post.title}</span>
             </SmartLink>
@@ -40,14 +46,13 @@ export const BlogPostCardInfo = ({
           {/* 分类 */}
           {post?.category && (
             <div
-              className={`flex mt-2 items-center ${
-                showPreview ? 'justify-center' : 'justify-start'
-              } flex-wrap dark:text-gray-500 text-gray-400 `}>
+              className={`flex mt-2 items-center ${showPreview ? 'justify-center' : 'justify-start'
+                } flex-wrap dark:text-gray-500 text-gray-400 `}>
               <SmartLink
                 href={`/category/${post.category}`}
                 passHref
-                className='cursor-pointer font-light text-sm menu-link hover:text-indigo-700 dark:hover:text-indigo-400 transform'>
-                <i className='mr-1 far fa-folder' />
+                className='cursor-pointer font-light text-sm menu-link hover:text-indigo-700 dark:hover:text-indigo-400 transform inline-flex items-center'>
+                <TianyiCloudIcon className='w-4 h-3.5 mr-1 inline-block' />
                 {post.category}
               </SmartLink>
 
@@ -90,8 +95,8 @@ export const BlogPostCardInfo = ({
           <SmartLink
             href={`/archive#${formatDateFmt(post?.publishDate, 'yyyy-MM')}`}
             passHref
-            className='font-light menu-link cursor-pointer text-sm leading-4 mr-3'>
-            <i className='far fa-calendar-alt mr-1' />
+            className='font-light menu-link cursor-pointer text-sm leading-4 mr-3 inline-flex items-center'>
+            <TianyiNoteIcon className='w-3.5 h-3.5 mr-1 inline-block' />
             {post?.publishDay || post.lastEditedDay}
           </SmartLink>
 

@@ -83,7 +83,8 @@ const SEO = props => {
   const category = Array.isArray(meta?.category)
     ? meta?.category?.[0]
     : meta?.category || KEYWORDS // section 主要是像是 category 這樣的分類，Facebook 用這個來抓連結的分類
-  const favicon = siteConfig('BLOG_FAVICON')
+  const rawFavicon = siteConfig('BLOG_FAVICON')
+  const favicon = !rawFavicon || rawFavicon === '/favicon.ico' ? '/tianyi/favicon.svg' : rawFavicon
   const BACKGROUND_DARK = siteConfig('BACKGROUND_DARK', '', NOTION_CONFIG)
 
   const SEO_BAIDU_SITE_VERIFICATION = siteConfig(

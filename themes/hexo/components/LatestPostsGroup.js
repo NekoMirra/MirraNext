@@ -3,6 +3,7 @@ import { useGlobal } from '@/lib/global'
 // import Image from 'next/image'
 import SmartLink from '@/components/SmartLink'
 import { useRouter } from 'next/router'
+import { TianyiNoteIcon } from './TianyiIcons'
 
 /**
  * 最新文章列表
@@ -21,11 +22,12 @@ const LatestPostsGroup = ({ latestPosts, siteInfo }) => {
 
   return (
     <>
-      <div className=' mb-2 px-1 flex flex-nowrap justify-between'>
-        <div>
-          <i className='mr-2 fas fas fa-history' />
-          {locale.COMMON.LATEST_POSTS}
+      <div className='mb-2 px-1 flex flex-nowrap justify-between items-center font-medium text-[#15324B] dark:text-[#EBF8FF]'>
+        <div className='inline-flex items-center gap-1.5'>
+          <TianyiNoteIcon className='w-4 h-4' />
+          <span>{locale.COMMON.LATEST_POSTS}</span>
         </div>
+        <span className='text-[11px] text-[#2CA6F0] dark:text-[#66CCFF] opacity-80'>♪</span>
       </div>
       {latestPosts.map(post => {
         const headerImage = post?.pageCoverThumbnail
@@ -40,11 +42,11 @@ const LatestPostsGroup = ({ latestPosts, siteInfo }) => {
             href={post?.href}
             passHref
             className={'my-3 flex'}>
-            <div className='w-20 h-14 overflow-hidden relative'>
+            <div className='w-20 h-14 overflow-hidden relative rounded-lg border border-[#66CCFF]/30 shrink-0'>
               <LazyImage
                 alt={post?.title}
                 src={`${headerImage}`}
-                className='object-cover w-full h-full'
+                className='object-cover w-full h-full transition-transform duration-300 hover:scale-110'
               />
             </div>
             <div

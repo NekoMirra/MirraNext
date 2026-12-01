@@ -34,6 +34,8 @@ import TocDrawerButton from './components/TocDrawerButton'
 import ArticleSwitchPlaceholder from './components/ArticleSwitchPlaceholder'
 import CONFIG from './config'
 import { Style } from './style'
+import Live2D from '@/components/Live2D'
+import TianyiEffects from './components/TianyiEffects'
 
 const AlgoliaSearchModal = dynamic(
   () => import('@/components/AlgoliaSearchModal'),
@@ -100,6 +102,8 @@ const LayoutBase = props => {
         id='theme-hexo'
         className={`${siteConfig('FONT_STYLE')} dark:bg-black scroll-smooth`}>
         <Style />
+        {/* 洛天依顶部音律进度条与点击音符粒子 */}
+        <TianyiEffects />
 
         {/* 顶部导航 */}
         <Header {...props} />
@@ -164,6 +168,8 @@ const LayoutBase = props => {
 
         {/* 悬浮菜单 */}
         <RightFloatArea floatSlot={floatSlot} />
+        {/* 洛天依右下角固定悬浮看板娘 */}
+        <Live2D />
 
         {/* 全文搜索 */}
         <AlgoliaSearchModal cRef={searchModal} {...props} />

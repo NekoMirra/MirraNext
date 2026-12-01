@@ -3,6 +3,7 @@ import throttle from 'lodash.throttle'
 import { uuidToId } from 'notion-utils'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Progress from './Progress'
+import { TianyiKnotIcon } from './TianyiIcons'
 
 /**
  * 目录导航组件
@@ -65,9 +66,9 @@ const Catalog = ({ toc }) => {
 
   return (
     <div className='px-3 py-1'>
-      <div className='w-full'>
-        <i className='mr-1 fas fa-stream' />
-        {locale.COMMON.TABLE_OF_CONTENTS}
+      <div className='w-full flex items-center gap-1.5 font-medium text-[#15324B] dark:text-[#EBF8FF]'>
+        <TianyiKnotIcon className='w-4 h-5 shrink-0' />
+        <span>{locale.COMMON.TABLE_OF_CONTENTS}</span>
       </div>
       <div className='w-full py-3'>
         <Progress />

@@ -3,6 +3,7 @@ import { siteConfig } from '@/lib/config'
 import SmartLink from '@/components/SmartLink'
 import CONFIG from '../config'
 import { BlogPostCardInfo } from './BlogPostCardInfo'
+import { TianyiCornerOrnament } from './TianyiIcons'
 
 const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
   const showPreview =
@@ -26,8 +27,10 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
       <div
         key={post.id}
         id='blog-post-card'
-        className={`group md:h-56 w-full flex justify-between md:flex-row flex-col-reverse shadow-sm ${siteConfig('HEXO_POST_LIST_IMG_CROSSOVER', null, CONFIG) && index % 2 === 1 ? 'md:flex-row-reverse' : ''}
+        className={`group tianyi-post-card relative md:h-56 w-full flex justify-between md:flex-row flex-col-reverse shadow-sm ${siteConfig('HEXO_POST_LIST_IMG_CROSSOVER', null, CONFIG) && index % 2 === 1 ? 'md:flex-row-reverse' : ''}
                     overflow-hidden border dark:border-black rounded-xl bg-white dark:bg-hexo-black-gray`}>
+        <TianyiCornerOrnament position='tl' className='w-7 h-7 opacity-50 z-10' />
+        <TianyiCornerOrnament position='br' className='w-7 h-7 opacity-50 z-10' />
         {/* 文字内容 */}
         <BlogPostCardInfo
           index={index}
@@ -53,7 +56,7 @@ const BlogPostCard = ({ index, post, showSummary, siteInfo }) => {
           </div>
         )}
       </div>
-    </div>
+    </div >
   )
 }
 

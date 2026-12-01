@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="tyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#66CCFF"/>
+      <stop offset="55%" stop-color="#2CA6F0"/>
+      <stop offset="100%" stop-color="#1A7FD4"/>
+    </linearGradient>
+    <linearGradient id="tyJade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8EF7E6"/>
+      <stop offset="100%" stop-color="#38C6B0"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#tyBg)"/>
+  <rect x="6.5" y="6.5" width="51" height="51" rx="13" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+  <!-- 碧玉盘长中国结菱框 -->
+  <path d="M32 10 L54 32 L32 54 L10 32 Z" fill="none" stroke="url(#tyJade)" stroke-width="2.2" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="32" cy="10" r="2.8" fill="#8EF7E6"/>
+  <circle cx="54" cy="32" r="2.8" fill="#8EF7E6"/>
+  <circle cx="32" cy="54" r="2.8" fill="#8EF7E6"/>
+  <circle cx="10" cy="32" r="2.8" fill="#8EF7E6"/>
+  <!-- 居中双八分音符 -->
+  <path d="M27 40.5V23.5L42 20V37" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 28L42 24.5" fill="none" stroke="#E0F7FF" stroke-width="2.2" stroke-linecap="round"/>
+  <ellipse cx="23.5" cy="41.5" rx="4.6" ry="3.4" transform="rotate(-18 23.5 41.5)" fill="#FFFFFF"/>
+  <ellipse cx="38.5" cy="38" rx="4.6" ry="3.4" transform="rotate(-18 38.5 38)" fill="#FFFFFF"/>
+  <!-- 右上星芒 -->
+  <path d="M48 13 L49.4 16.6 L53 18 L49.4 19.4 L48 23 L46.6 19.4 L43 18 L46.6 16.6 Z" fill="#FFFFFF" opacity="0.95"/>
+</svg>

@@ -17,7 +17,7 @@ const TIANYI_QUOTES = [
 ]
 
 /**
- * 洛天依 Live2D 看板娘挂件
+ * 洛天依 Live2D 右下角固定悬浮看板娘舞台
  * @returns
  */
 export default function Live2D() {
@@ -32,7 +32,8 @@ export default function Live2D() {
     String(siteConfig('WIDGET_PET_SWITCH_THEME')).toLowerCase() === 'true'
 
   const [quoteIndex, setQuoteIndex] = useState(0)
-  const [bubbleVisible, setBubbleVisible] = useState(false)
+  const [bubbleVisible, setBubbleVisible] = useState(true)
+  const [collapsed, setCollapsed] = useState(false)
   const timerRef = useRef(null)
 
   useEffect(() => {
@@ -62,6 +63,9 @@ export default function Live2D() {
   }, [theme, showPet, petLink])
 
   useEffect(() => {
+    timerRef.current = setTimeout(() => {
+      setBubbleVisible(false)
+    }, 5000)
     return () => {
       clearTimeout(timerRef.current)
     }
@@ -72,12 +76,16 @@ export default function Live2D() {
     clearTimeout(timerRef.current)
     timerRef.current = setTimeout(() => {
       setBubbleVisible(false)
-    }, 4200)
+    }, 4500)
+  }
+
+  function handleNextQuote() {
+    setQuoteIndex(prev => (prev + 1) % TIANYI_QUOTES.length)
+    showQuoteTemporarily()
   }
 
   function handleClick() {
-    setQuoteIndex(prev => (prev + 1) % TIANYI_QUOTES.length)
-    showQuoteTemporarily()
+    handleNextQuote()
     if (petSwitchTheme) {
       switchTheme()
     }
@@ -88,24 +96,63 @@ export default function Live2D() {
   }
 
   return (
-    <div
-      className='tianyi-live2d-wrap relative flex flex-col items-center select-none'
-      onMouseEnter={showQuoteTemporarily}>
+    <div className='tianyi-live2d-dock hidden lg:flex fixed bottom-3 right-12 z-30 flex-col items-end select-none pointer-events-none'>
       <div
-        className={`tianyi-live2d-bubble pointer-events-none transition-all duration-300 ${bubbleVisible
-          ? 'opacity-100 translate-y-0'
-          : 'opacity-0 translate-y-2'
-          }`}>
-        <span className='tianyi-live2d-tag'>洛天依</span>
-        <span>{TIANYI_QUOTES[quoteIndex]}</span>
+        className={`tianyi-live2d-stage relative flex flex-col items-center transition-all duration-300 ${collapsed
+            ? 'opacity-0 scale-75 pointer-events-none h-0 w-0 overflow-hidden'
+            : 'opacity-100 scale-100 pointer-events-auto'
+          }`}
+        onMouseEnter={showQuoteTemporarily}>
+        <div
+          className={`tianyi-live2d-bubble pointer-events-none transition-all duration-300 ${bubbleVisible
+              ? 'opacity-100 translate-y-0'
+              : 'opacity-0 translate-y-2'
+            }`}>
+          <span className='tianyi-live2d-tag'>洛天依 ♪</span>
+          <span>{TIANYI_QUOTES[quoteIndex]}</span>
+        </div>
+        <canvas
+          id='live2d'
+          width='220'
+          height='260'
+          onClick={handleClick}
+          className='cursor-pointer drop-shadow-[0_10px_24px_rgba(102,204,255,0.34)] transition-transform duration-300 hover:scale-[1.03]'
+        />
+        <div className='tianyi-live2d-bar flex items-center gap-2 px-3 py-1 rounded-full text-xs'>
+          <span className='tianyi-live2d-dot' />
+          <span className='font-medium tracking-wide'>洛天依 · #66CCFF</span>
+          <button
+            type='button'
+            onClick={handleNextQuote}
+            title='换一句台词'
+            className='tianyi-live2d-btn'
+            aria-label='换一句台词'>
+            ♪
+          </button>
+          <button
+            type='button'
+            onClick={() => setCollapsed(true)}
+            title='收起看板娘'
+            className='tianyi-live2d-btn'
+            aria-label='收起看板娘'>
+            −
+          </button>
+        </div>
       </div>
-      <canvas
-        id='live2d'
-        width='280'
-        height='320'
-        onClick={handleClick}
-        className='cursor-pointer drop-shadow-[0_10px_22px_rgba(102,204,255,0.28)] transition-transform duration-300 hover:scale-[1.03]'
-      />
+
+      {collapsed && (
+        <button
+          type='button'
+          onClick={() => {
+            setCollapsed(false)
+            showQuoteTemporarily()
+          }}
+          title='呼出洛天依看板娘'
+          className='tianyi-live2d-restore pointer-events-auto flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium cursor-pointer'>
+          <span>♪</span>
+          <span>洛天依</span>
+        </button>
+      )}
     </div>
   )
 }

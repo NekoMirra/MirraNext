@@ -75,25 +75,40 @@ const Style = () => {
         --hexo-color-border: var(--hexo-color-border-dark);
       }
 
-      /* 全局天依蓝星海背景 */
+      /* 全局天依蓝星海背景 + 祥云中国结五线谱印花纹理 */
       #theme-hexo,
       #theme-hexo .bg-hexo-background-gray {
         background-color: var(--hexo-color-bg);
         background-image:
-          radial-gradient(circle at 12% 16%, rgba(102, 204, 255, 0.16), transparent 36%),
-          radial-gradient(circle at 88% 22%, rgba(78, 217, 194, 0.12), transparent 34%),
-          radial-gradient(circle at 50% 85%, rgba(102, 204, 255, 0.10), transparent 42%);
+          url('/tianyi/pattern-light.svg'),
+          radial-gradient(circle at 12% 16%, rgba(102, 204, 255, 0.18), transparent 36%),
+          radial-gradient(circle at 88% 22%, rgba(78, 217, 194, 0.14), transparent 34%),
+          radial-gradient(circle at 50% 85%, rgba(102, 204, 255, 0.12), transparent 42%);
+        background-size: 260px 260px, auto, auto, auto;
+        background-repeat: repeat, no-repeat, no-repeat, no-repeat;
         background-attachment: fixed;
+        cursor: url('/tianyi/cursor-default.svg') 4 3, auto;
       }
 
       .dark #theme-hexo,
       .dark #theme-hexo .bg-hexo-background-gray {
         background-color: var(--hexo-color-bg-dark) !important;
         background-image:
-          radial-gradient(circle at 15% 18%, rgba(102, 204, 255, 0.14), transparent 38%),
-          radial-gradient(circle at 86% 24%, rgba(78, 217, 194, 0.09), transparent 36%),
-          radial-gradient(circle at 50% 90%, rgba(30, 152, 229, 0.10), transparent 45%);
+          url('/tianyi/pattern-dark.svg'),
+          radial-gradient(circle at 15% 18%, rgba(102, 204, 255, 0.15), transparent 38%),
+          radial-gradient(circle at 86% 24%, rgba(78, 217, 194, 0.10), transparent 36%),
+          radial-gradient(circle at 50% 90%, rgba(30, 152, 229, 0.12), transparent 45%);
+        background-size: 260px 260px, auto, auto, auto;
+        background-repeat: repeat, no-repeat, no-repeat, no-repeat;
         background-attachment: fixed;
+      }
+
+      /* 洛天依音符交互指针 */
+      #theme-hexo a,
+      #theme-hexo button,
+      #theme-hexo .cursor-pointer,
+      #theme-hexo [role='button'] {
+        cursor: url('/tianyi/cursor-pointer.svg') 8 6, pointer;
       }
 
       /* 顶部导航栏玻璃拟态 */
@@ -114,7 +129,7 @@ const Style = () => {
         box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35) !important;
       }
 
-      /* 卡片统一天依蓝毛玻璃与微光边框 */
+      /* 卡片统一天依蓝毛玻璃、微光边框与角落祥云中国结印花水印 */
       #theme-hexo #blog-post-card,
       #theme-hexo .card,
       #theme-hexo #announcement-wrapper,
@@ -132,6 +147,15 @@ const Style = () => {
           transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
           box-shadow 260ms ease,
           border-color 260ms ease;
+      }
+
+      #theme-hexo #blog-post-card,
+      #theme-hexo .tianyi-card-surface,
+      #theme-hexo .tianyi-copyright-card {
+        background-image: url('/tianyi/card-watermark.svg');
+        background-repeat: no-repeat;
+        background-position: right -6px bottom -6px;
+        background-size: 196px 134px;
       }
 
       .dark #theme-hexo #blog-post-card,
@@ -333,47 +357,259 @@ const Style = () => {
         border-color: rgba(102, 204, 255, 0.32);
       }
 
-      /* 洛天依 Live2D 对话气泡 */
-      .tianyi-live2d-wrap {
-        padding-top: 2.75rem;
+      /* 头像旁碧玉中国结挂饰与星芒 */
+      #theme-hexo .tianyi-avatar-knot {
+        position: absolute;
+        right: -6px;
+        bottom: -2px;
+        animation: tianyi-knot-sway 4.2s ease-in-out infinite;
+        transform-origin: top center;
+      }
+
+      #theme-hexo .tianyi-avatar-star {
+        position: absolute;
+        left: -4px;
+        top: 6px;
+        animation: tianyi-twinkle 2.8s ease-in-out infinite;
+      }
+
+      @keyframes tianyi-knot-sway {
+        0%, 100% { transform: rotate(-6deg); }
+        50% { transform: rotate(7deg); }
+      }
+
+      @keyframes tianyi-twinkle {
+        0%, 100% { opacity: 0.55; transform: scale(0.92); }
+        50% { opacity: 1; transform: scale(1.18); }
+      }
+
+      /* Vocaloid 声波律动指示条 */
+      .tianyi-eq-bar {
+        display: inline-block;
+        width: 2.5px;
+        border-radius: 9999px;
+        background: linear-gradient(180deg, #8EF7E6, #66CCFF);
+        animation: tianyi-eq-bounce 1.2s ease-in-out infinite;
+      }
+
+      .tianyi-eq-1 { height: 5px; animation-delay: 0s; }
+      .tianyi-eq-2 { height: 11px; animation-delay: 0.2s; }
+      .tianyi-eq-3 { height: 7px; animation-delay: 0.4s; }
+      .tianyi-eq-4 { height: 10px; animation-delay: 0.6s; }
+
+      @keyframes tianyi-eq-bounce {
+        0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
+        50% { transform: scaleY(1.1); opacity: 1; }
+      }
+
+      /* Hero 漂浮音符与中国结粒子 */
+      #theme-hexo .tianyi-hero-floater {
+        position: absolute;
+        color: rgba(174, 234, 255, 0.72);
+        font-size: 1.35rem;
+        text-shadow: 0 0 14px rgba(102, 204, 255, 0.8);
+        animation: tianyi-float-drift 7.5s ease-in-out infinite;
+      }
+
+      #theme-hexo .tianyi-floater-1 { top: 24%; left: 12%; font-size: 1.7rem; animation-delay: 0s; }
+      #theme-hexo .tianyi-floater-2 { top: 30%; right: 14%; font-size: 1.5rem; animation-delay: -1.8s; color: rgba(142, 247, 230, 0.78); }
+      #theme-hexo .tianyi-floater-3 { bottom: 26%; left: 18%; font-size: 1.2rem; animation-delay: -3.2s; }
+      #theme-hexo .tianyi-floater-4 { bottom: 28%; right: 17%; font-size: 1.6rem; animation-delay: -4.5s; }
+      #theme-hexo .tianyi-floater-5 { top: 48%; left: 7%; font-size: 1.1rem; animation-delay: -2.4s; color: rgba(142, 247, 230, 0.75); }
+      #theme-hexo .tianyi-floater-6 { top: 52%; right: 8%; animation-delay: -5.1s; }
+
+      @keyframes tianyi-float-drift {
+        0%, 100% { transform: translateY(0px) rotate(-4deg); opacity: 0.55; }
+        50% { transform: translateY(-16px) rotate(6deg); opacity: 0.95; }
+      }
+
+      /* 顶部流光音律进度条 */
+      .tianyi-top-progress-track {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        z-index: 60;
+        pointer-events: none;
+        background: rgba(102, 204, 255, 0.14);
+      }
+
+      .tianyi-top-progress-bar {
+        position: relative;
+        height: 100%;
+        background: linear-gradient(90deg, #2CA6F0 0%, #66CCFF 55%, #4ED9C2 100%);
+        box-shadow: 0 0 12px rgba(102, 204, 255, 0.85);
+        transition: width 80ms linear;
+      }
+
+      .tianyi-progress-note {
+        position: absolute;
+        right: -6px;
+        top: -7px;
+        font-size: 12px;
+        color: #66CCFF;
+        text-shadow: 0 0 8px rgba(102, 204, 255, 0.9);
+      }
+
+      /* 点击音符星芒粒子特效 */
+      .tianyi-click-particle {
+        position: fixed;
+        z-index: 9999;
+        pointer-events: none;
+        user-select: none;
+        font-weight: 700;
+        text-shadow: 0 0 10px rgba(102, 204, 255, 0.65);
+        animation: tianyi-particle-burst 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes tianyi-particle-burst {
+        0% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(0.75) rotate(0deg);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(var(--rot));
+        }
+      }
+
+      /* 目录阅读进度条与版权卡片、标签、页脚徽章 */
+      #theme-hexo .tianyi-toc-progress {
+        background: linear-gradient(90deg, #2CA6F0, #66CCFF, #4ED9C2);
+      }
+
+      #theme-hexo .tianyi-copyright-card {
+        background-color: rgba(230, 247, 255, 0.62);
+      }
+
+      .dark #theme-hexo .tianyi-copyright-card {
+        background-color: rgba(13, 25, 42, 0.72);
+      }
+
+      #theme-hexo .tianyi-tag-pill {
+        border: 1px solid rgba(102, 204, 255, 0.35);
+      }
+
+      #theme-hexo .tianyi-footer-badge {
+        color: #167FC2;
+        background: rgba(102, 204, 255, 0.14);
+        border: 1px solid rgba(102, 204, 255, 0.34);
+      }
+
+      .dark #theme-hexo .tianyi-footer-badge {
+        color: #8CE0FF;
+        background: rgba(102, 204, 255, 0.12);
+        border-color: rgba(102, 204, 255, 0.3);
+      }
+
+      /* 洛天依右下角固定悬浮看板娘舞台与气泡 */
+      .tianyi-live2d-stage {
+        padding-top: 3.1rem;
       }
 
       .tianyi-live2d-bubble {
         position: absolute;
         top: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 244px;
-        padding: 0.55rem 0.85rem;
+        right: 4px;
+        width: 232px;
+        padding: 0.52rem 0.82rem;
         border-radius: 0.9rem;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         line-height: 1.45;
         color: #15324B;
-        background: rgba(255, 255, 255, 0.92);
-        border: 1px solid rgba(102, 204, 255, 0.58);
-        box-shadow: 0 8px 24px rgba(102, 204, 255, 0.25);
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid rgba(102, 204, 255, 0.62);
+        box-shadow: 0 8px 24px rgba(102, 204, 255, 0.28);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
         text-align: left;
-        z-index: 20;
+        z-index: 25;
       }
 
       .dark .tianyi-live2d-bubble {
         color: #E6F7FF;
-        background: rgba(13, 25, 42, 0.92);
-        border-color: rgba(102, 204, 255, 0.5);
+        background: rgba(13, 25, 42, 0.94);
+        border-color: rgba(102, 204, 255, 0.52);
         box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
       }
 
       .tianyi-live2d-tag {
         display: inline-block;
         margin-right: 0.4rem;
-        padding: 0.05rem 0.42rem;
+        padding: 0.05rem 0.45rem;
         border-radius: 9999px;
         font-size: 0.68rem;
         font-weight: 600;
         color: #ffffff;
         background: linear-gradient(135deg, #66CCFF, #2CA6F0);
+      }
+
+      .tianyi-live2d-bar {
+        margin-top: -12px;
+        color: #15324B;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(102, 204, 255, 0.55);
+        box-shadow: 0 6px 20px rgba(102, 204, 255, 0.25);
+        backdrop-filter: blur(10px);
+      }
+
+      .dark .tianyi-live2d-bar {
+        color: #E6F7FF;
+        background: rgba(13, 25, 42, 0.9);
+        border-color: rgba(102, 204, 255, 0.45);
+      }
+
+      .tianyi-live2d-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 9999px;
+        background: linear-gradient(135deg, #66CCFF, #4ED9C2);
+        box-shadow: 0 0 8px #66CCFF;
+      }
+
+      .tianyi-live2d-btn {
+        width: 20px;
+        height: 20px;
+        border-radius: 9999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(102, 204, 255, 0.18);
+        color: #167FC2;
+        transition: all 180ms ease;
+      }
+
+      .dark .tianyi-live2d-btn {
+        color: #8CE0FF;
+      }
+
+      .tianyi-live2d-btn:hover {
+        background: #66CCFF;
+        color: #ffffff;
+      }
+
+      .tianyi-live2d-restore {
+        color: #ffffff;
+        background: linear-gradient(135deg, #66CCFF, #2CA6F0);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        box-shadow: 0 8px 22px rgba(44, 166, 240, 0.4);
+        transition: transform 200ms ease, box-shadow 200ms ease;
+      }
+
+      .tianyi-live2d-restore:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px rgba(102, 204, 255, 0.55);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #theme-hexo .tianyi-parallax > use,
+        #theme-hexo .tianyi-hero-floater,
+        #theme-hexo .tianyi-avatar-knot,
+        #theme-hexo .tianyi-avatar-star,
+        .tianyi-eq-bar {
+          animation: none !important;
+        }
       }
 
       /* 菜单下划线渐变动画 */

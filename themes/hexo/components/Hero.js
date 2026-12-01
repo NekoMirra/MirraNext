@@ -6,6 +6,12 @@ import { loadExternalResource } from '@/lib/utils'
 import { useEffect } from 'react'
 import CONFIG from '../config'
 import NavButtonGroup from './NavButtonGroup'
+import {
+  TianyiCornerOrnament,
+  TianyiEqualizer,
+  TianyiKnotIcon,
+  TianyiNoteIcon
+} from './TianyiIcons'
 
 let wrapperTop = 0
 
@@ -67,13 +73,30 @@ const Hero = props => {
     <header
       id='header'
       style={{ zIndex: 1 }}
-      className='w-full h-screen relative bg-black'
+      className='w-full h-screen relative bg-black overflow-hidden'
     >
+      {/* 洛天依首屏四角回纹祥云框与漂浮音符元素 */}
+      <div className='tianyi-hero-ornaments pointer-events-none select-none absolute inset-0 z-[8]' aria-hidden='true'>
+        <TianyiCornerOrnament position='tl' className='w-12 h-12 !top-20 !left-6 opacity-65 hidden md:block' />
+        <TianyiCornerOrnament position='tr' className='w-12 h-12 !top-20 !right-6 opacity-65 hidden md:block' />
+        <TianyiCornerOrnament position='bl' className='w-12 h-12 !bottom-20 !left-6 opacity-65 hidden md:block' />
+        <TianyiCornerOrnament position='br' className='w-12 h-12 !bottom-20 !right-6 opacity-65 hidden md:block' />
+        <span className='tianyi-hero-floater tianyi-floater-1'>♪</span>
+        <span className='tianyi-hero-floater tianyi-floater-2'>♫</span>
+        <span className='tianyi-hero-floater tianyi-floater-3'>✦</span>
+        <span className='tianyi-hero-floater tianyi-floater-4'>♬</span>
+        <span className='tianyi-hero-floater tianyi-floater-5'>✧</span>
+        <div className='tianyi-hero-floater tianyi-floater-6'>
+          <TianyiKnotIcon className='w-7 h-8 opacity-80' />
+        </div>
+      </div>
+
       <div className='text-white absolute inset-0 flex flex-col h-full items-center justify-center w-full z-10 px-4 pt-16 pb-16'>
-        {/* 洛天依应援色微光徽标 */}
-        <div className='tianyi-hero-badge mb-3 inline-flex items-center gap-2 px-4 py-1 rounded-full text-xs tracking-widest font-medium'>
-          <span className='tianyi-badge-dot' />
-          <span>LUO TIANYI · #66CCFF</span>
+        {/* 洛天依碧玉中国结 × 应援色微光徽标 */}
+        <div className='tianyi-hero-badge mb-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs tracking-widest font-medium'>
+          <TianyiKnotIcon className='w-4 h-4 shrink-0' />
+          <span>华风夏韵 · 洛水天依 · #66CCFF</span>
+          <TianyiEqualizer />
         </div>
         {/* 站点标题 */}
         <div className='tianyi-hero-title font-bold text-4xl md:text-5xl shadow-text text-center'>
@@ -94,11 +117,14 @@ const Hero = props => {
           onClick={scrollToWrapper}
           className='z-10 cursor-pointer w-full text-center py-4 text-3xl absolute bottom-14 text-white [text-shadow:0_0_12px_rgba(102,204,255,0.65)]'
         >
-          <div className='opacity-85 animate-bounce text-xs tracking-wider'>
+          <div className='opacity-90 animate-bounce text-xs tracking-wider inline-flex items-center gap-1.5'>
+            <TianyiNoteIcon className='w-4 h-4' />
             {siteConfig('HEXO_SHOW_START_READING', null, CONFIG) &&
               locale.COMMON.START_READING}
           </div>
-          <i className='opacity-85 animate-bounce fas fa-angle-down text-[#66CCFF]' />
+          <div>
+            <i className='opacity-85 animate-bounce fas fa-angle-down text-[#66CCFF]' />
+          </div>
         </div>
       </div>
 
