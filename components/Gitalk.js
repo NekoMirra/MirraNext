@@ -10,14 +10,14 @@ import { useEffect } from 'react'
 const Gitalk = ({ frontMatter }) => {
   const gitalkCSSCDN = siteConfig('COMMENT_GITALK_CSS_CDN_URL')
   const gitalkJSCDN = siteConfig('COMMENT_GITALK_JS_CDN_URL')
-  const clientId = "Ov23liRKHQu3ukVR2Hku"
-  const clientSecret = "ee9e6d9c1ec917e59e88a2b954a234a057edc29f"
-  const repo = "MirraNext-Talk"
-  const owner = "NekoMirra"
-  const admin = "NekoMirra"
+  const clientId = siteConfig('COMMENT_GITALK_CLIENT_ID') || 'Ov23liRKHQu3ukVR2Hku'
+  const clientSecret = siteConfig('COMMENT_GITALK_CLIENT_SECRET') || 'ee9e6d9c1ec917e59e88a2b954a234a057edc29f'
+  const repo = siteConfig('COMMENT_GITALK_REPO') || 'MirraNext-Talk'
+  const owner = siteConfig('COMMENT_GITALK_OWNER') || 'NekoMirra'
+  const admin = (siteConfig('COMMENT_GITALK_ADMIN') || 'NekoMirra').split(',')
   const distractionFreeMode = siteConfig('COMMENT_GITALK_DISTRACTION_FREE_MODE')
 
-  const loadGitalk = async() => {
+  const loadGitalk = async () => {
     await loadExternalResource(gitalkCSSCDN, 'css')
     await loadExternalResource(gitalkJSCDN, 'js')
     const Gitalk = window.Gitalk
@@ -47,8 +47,10 @@ const Gitalk = ({ frontMatter }) => {
     <>
       <div id="gitalk-container"></div>
       <div className="text-center mt-5 text-gray-500 text-sm">
-        <button 
-          onClick={() => loadGitalk()} 
+        <button
+          onClick={() => {
+            void loadGitalk()
+          }}
           className="hover:text-black transition-colors duration-200"
         >
           重新加载评论 | 初始化评论区

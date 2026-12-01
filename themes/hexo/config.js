@@ -31,7 +31,8 @@ const CONFIG = {
   HEXO_POST_LIST_IMG_CROSSOVER: true, // 博客列表图片左右交错
 
   HEXO_ARTICLE_ADJACENT: true, // 显示上一篇下一篇文章推荐
-  HEXO_ARTICLE_COPYRIGHT: true, // 显示文章版权声明
+  HEXO_ARTICLE_COPYRIGHT: true, // 文章版权声明：true 全部显示；false 全部关闭；custom 仅填写 copyright 时显示
+  HEXO_ARTICLE_NOT_BY_AI: false, // 显示非AI写作
   HEXO_ARTICLE_RECOMMEND: true, // 文章关联推荐
 
   HEXO_WIDGET_LATEST_POSTS: true, // 显示最新文章卡
@@ -41,18 +42,10 @@ const CONFIG = {
   HEXO_WIDGET_DARK_MODE: true, // 夜间模式
   HEXO_WIDGET_TOC: true, // 移动端悬浮目录
 
-  // 现代化美观设置
-  HEXO_MODERN_DESIGN: true, // 启用现代化设计
-  HEXO_CARD_BORDER_RADIUS: '1rem', // 卡片圆角
-  HEXO_FROSTED_GLASS: true, // 启用毛玻璃效果
-  HEXO_GLASSMORPHISM: true, // 玻璃态设计
-  HEXO_ANIMATION_ENABLE: true, // 启用动画效果
-  HEXO_HOVER_SHADOW: true, // 鼠标悬停阴影
-  HEXO_IMAGE_SHADOW: true, // 图片阴影效果
-  HEXO_POST_HOVER_SCALE: true, // 文章卡片悬停放大效果
+  HEXO_COLOR_PRIMARY: '#928CEE',
+  HEXO_THEME_COLOR: '#928CEE', // 主题色配置（默认为 #928CEE）
 
-  // 社交媒体链接
-  HEXO_TELEGRAM_LINK: 'https://t.me/NekoMirra', // Telegram链接
-  HEXO_PERSONAL_SITE: 'https://mirradev.eu.org/' // 个人主页链接
+  /** 文章详情页客户端切换时，主栏显示卡片+转圈占位（无全屏遮罩；已有独立 LoadingCover 的主题无需此项） */
+  HEXO_ARTICLE_ROUTE_LOADING: true
 }
 export default CONFIG
